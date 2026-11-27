@@ -1,8 +1,24 @@
 import React from 'react';
-import { User, FileText } from 'lucide-react';
+import { User, FileText, Cpu, Github, Mail, ArrowUpRight } from 'lucide-react';
 import styles from './Hero.module.css';
 import { motion } from 'framer-motion';
-import { portfolioData } from '../data';
+import { portfolioData, type PortfolioLink } from '../data';
+
+const renderLinkIcon = (type: PortfolioLink['type']) => {
+    switch (type) {
+        case 'person':
+            return <User size={20} strokeWidth={1.6} />;
+        case 'skills':
+            return <Cpu size={20} strokeWidth={1.6} />;
+        case 'github':
+            return <Github size={20} strokeWidth={1.6} />;
+        case 'contact':
+            return <Mail size={20} strokeWidth={1.6} />;
+        case 'work':
+        default:
+            return <FileText size={20} strokeWidth={1.6} />;
+    }
+};
 
 const Hero: React.FC = () => {
     return (
@@ -13,6 +29,10 @@ const Hero: React.FC = () => {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             >
+                <div className={styles.statusPill}>
+                    <span className={styles.statusDot} aria-hidden="true" />
+                    <span>{portfolioData.personal.status}</span>
+                </div>
                 <h1 className={styles.name} style={{ whiteSpace: 'pre-line' }}>
                     {portfolioData.personal.name}
                 </h1>
@@ -27,7 +47,8 @@ const Hero: React.FC = () => {
                 <p className={styles.highlightText}>
                     {portfolioData.personal.bio.map((line, index) => (
                         <React.Fragment key={index}>
-                            <span className={styles.highlight}>{line}</span><br />
+                            <span className={styles.highlight}>{line}</span>
+                            {index < portfolioData.personal.bio.length - 1 && <br />}
                         </React.Fragment>
                     ))}
                 </p>
@@ -41,18 +62,26 @@ const Hero: React.FC = () => {
             >
                 <div className={styles.sectionLabel}>Where you can start</div>
 
-                {portfolioData.links.map((link, index) => (
-                    <a key={index} href={link.url} className={styles.linkItem}>
-                        <div className={styles.iconBox}>
-                            {link.type === 'person' ? (
-                                <User size={22} strokeWidth={1.5} />
-                            ) : (
-                                <FileText size={22} strokeWidth={1.5} />
-                            )}
-                        </div>
-                        <span>{link.text}</span>
-                    </a>
-                ))}
+                <div className={styles.linksList}>
+                    {portfolioData.links.map((link, index) => {
+                        const isExternal = link.url.startsWith('http');
+                        return (
+                            <a
+                                key={index}
+                                href={link.url}
+                                className={styles.linkItem}
+                                target={isExternal ? '_blank' : undefined}
+                                rel={isExternal ? 'noopener noreferrer' : undefined}
+                            >
+                                <div className={styles.iconBox}>
+                                    {renderLinkIcon(link.type)}
+                                </div>
+                                <span className={styles.linkText}>{link.text}</span>
+                                <ArrowUpRight size={16} className={styles.linkArrow} aria-hidden="true" />
+                            </a>
+                        );
+                    })}
+                </div>
             </motion.div>
         </main>
     );

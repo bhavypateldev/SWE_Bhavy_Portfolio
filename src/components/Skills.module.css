@@ -8,46 +8,87 @@
     font-family: var(--font-serif);
     font-size: clamp(2rem, 5vw, 3rem);
     color: var(--accent-color);
-    margin-bottom: clamp(2rem, 5vw, 4rem);
+    margin-bottom: clamp(2rem, 5vw, 3.5rem);
     border-bottom: 1px solid var(--border-color);
     padding-bottom: 1rem;
 }
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: clamp(2rem, 4vw, 3rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.bentoCard {
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: clamp(1.35rem, 2.5vw, 1.85rem);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.bentoCard:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--glass-shadow);
+    border-color: var(--border-color);
+    background: var(--card-bg);
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.categoryIcon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--icon-box-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-color);
+    flex-shrink: 0;
 }
 
 .categoryTitle {
     font-family: var(--font-serif);
-    font-size: clamp(1.2rem, 3vw, 1.5rem);
-    margin-bottom: 1.5rem;
+    font-size: clamp(1.35rem, 2.5vw, 1.65rem);
     color: var(--text-color);
+    font-weight: 400;
 }
 
 .skillList {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.8rem;
+    gap: 0.6rem;
 }
 
 .skillItem {
-    background-color: var(--glass-bg);
-    /* Glass background */
-    backdrop-filter: blur(4px);
-    padding: 0.5rem 1rem;
-    border-radius: 4px;
-    font-size: 0.9rem;
+    background-color: var(--tag-bg);
+    padding: 0.42rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
     color: var(--text-color);
     border: 1px solid var(--border-color);
-    transition: all 0.2s;
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
     font-family: var(--font-sans);
 }
 
 .skillItem:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--glass-shadow);
+    transform: translateY(-1px);
     border-color: var(--accent-color);
     background-color: var(--hover-bg);
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
 }

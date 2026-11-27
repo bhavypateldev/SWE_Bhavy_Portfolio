@@ -1,29 +1,42 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './Projects.module.css';
-import { portfolioData } from '../data';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, Github } from 'lucide-react';
+import { portfolioData, type ProjectItem } from '../data';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Github, Layers, X, CheckCircle2 } from 'lucide-react';
 
-const containerVariants = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.12,
-        },
-    },
-};
+type FilterCategory = 'All' | ProjectItem['category'];
+const CATEGORIES: FilterCategory[] = ['All', 'AI / ML', 'Security', 'Full-Stack'];
 
 const cardVariants = {
-    hidden: { opacity: 0, y: 30, scale: 0.97 },
+    hidden: { opacity: 0, y: 24, scale: 0.98 },
     visible: {
         opacity: 1,
         y: 0,
         scale: 1,
-        transition: { duration: 0.5, ease: "easeOut" as const },
+        transition: { duration: 0.4, ease: 'easeOut' as const },
     },
 };
 
 const Projects: React.FC = () => {
+    const [activeCategory, setActiveCategory] = useState<FilterCategory>('All');
+    const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+    const filteredProjects =
+        activeCategory === 'All'
+            ? portfolioData.projects
+            : portfolioData.projects.filter((project) => project.category === activeCategory);
+
+    useEffect(() => {
+        if (!selectedProject) return;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setSelectedProject(null);
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [selectedProject]);
+
     return (
         <section className={styles.projectsContainer} id="work">
             <motion.div
@@ -34,53 +47,162 @@ const Projects: React.FC = () => {
                 transition={{ duration: 0.6 }}
             >
                 <h2 className={styles.title}>Selected Work</h2>
+                <div className={styles.filterGroup} role="tablist" aria-label="Filter projects by category">
+                    {CATEGORIES.map((category) => (
+                        <button
+                            key={category}
+                            type="button"
+                            role="tab"
+                            aria-selected={activeCategory === category}
+                            className={`${styles.filterPill} ${activeCategory === category ? styles.filterPillActive : ''}`}
+                            onClick={() => setActiveCategory(category)}
+                        >
+                            {category}
+                        </button>
+                    ))}
+                </div>
             </motion.div>
 
-            <motion.div
-                className={styles.grid}
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.1 }}
-            >
-                {portfolioData.projects.map((project, index) => {
-                    const isExternal = project.link.startsWith('http');
-                    return (
-                        <motion.a
-                            href={project.link}
-                            key={index}
-                            className={`${styles.projectCard} ${index === 0 ? styles.featured : ''}`}
-                            variants={cardVariants}
-                            whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                            target={isExternal ? '_blank' : undefined}
-                            rel={isExternal ? 'noopener noreferrer' : undefined}
-                        >
-                            {index === 0 && (
-                                <span className={styles.featuredBadge}>✦ New</span>
-                            )}
-                            <div className={styles.cardTop}>
-                                <h3 className={styles.projectTitle}>{project.title}</h3>
-                                {isExternal ? (
-                                    <Github size={18} className={styles.linkIcon} />
-                                ) : (
-                                    <ArrowUpRight size={18} className={styles.linkIcon} />
+            <motion.div className={styles.grid} layout>
+                <AnimatePresence mode="popLayout">
+                    {filteredProjects.map((project) => {
+                        const isExternal = project.link.startsWith('http');
+                        const cardClass = `${styles.projectCard} ${project.featured ? styles.featured : ''}`;
+
+                        const cardInner = (
+                            <>
+                                {project.featured && (
+                                    <span className={styles.featuredBadge}>✦ Featured</span>
                                 )}
-                            </div>
-                            <p className={styles.description}>{project.description}</p>
-                            <div className={styles.techStack}>
-                                {project.tech.map((tech, idx) => (
-                                    <span key={idx} className={styles.techTag}>{tech}</span>
-                                ))}
-                            </div>
-                            {isExternal && (
+                                <div className={styles.categoryLabel}>{project.category}</div>
+                                <div className={styles.cardTop}>
+                                    <h3 className={styles.projectTitle}>{project.title}</h3>
+                                    {isExternal ? (
+                                        <Github size={18} className={styles.linkIcon} aria-hidden="true" />
+                                    ) : (
+                                        <Layers size={18} className={styles.linkIcon} aria-hidden="true" />
+                                    )}
+                                </div>
+                                <p className={styles.description}>{project.description}</p>
+                                <div className={styles.techStack}>
+                                    {project.tech.map((tech) => (
+                                        <span key={tech} className={styles.techTag}>
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
                                 <span className={styles.viewRepo}>
-                                    View on GitHub <ArrowUpRight size={14} />
+                                    {isExternal ? 'View on GitHub' : 'View Architecture'}
+                                    <ArrowUpRight size={14} aria-hidden="true" />
                                 </span>
-                            )}
-                        </motion.a>
-                    );
-                })}
+                            </>
+                        );
+
+                        if (isExternal) {
+                            return (
+                                <motion.a
+                                    href={project.link}
+                                    key={project.title}
+                                    className={cardClass}
+                                    variants={cardVariants}
+                                    initial="hidden"
+                                    animate="visible"
+                                    exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
+                                    whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                                    layout
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                >
+                                    {cardInner}
+                                </motion.a>
+                            );
+                        }
+
+                        return (
+                            <motion.button
+                                type="button"
+                                key={project.title}
+                                className={`${cardClass} ${styles.cardButton}`}
+                                variants={cardVariants}
+                                initial="hidden"
+                                animate="visible"
+                                exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
+                                whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                                layout
+                                onClick={() => setSelectedProject(project)}
+                            >
+                                {cardInner}
+                            </motion.button>
+                        );
+                    })}
+                </AnimatePresence>
             </motion.div>
+
+            <AnimatePresence>
+                {selectedProject && (
+                    <motion.div
+                        className={styles.modalBackdrop}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        onClick={() => setSelectedProject(null)}
+                    >
+                        <motion.div
+                            className={styles.modalDialog}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="project-modal-title"
+                            initial={{ opacity: 0, y: 18, scale: 0.97 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 12, scale: 0.97 }}
+                            transition={{ duration: 0.22 }}
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <div className={styles.modalHeader}>
+                                <div>
+                                    <span className={styles.modalCategory}>{selectedProject.category}</span>
+                                    <h3 id="project-modal-title" className={styles.modalTitle}>
+                                        {selectedProject.title}
+                                    </h3>
+                                </div>
+                                <button
+                                    type="button"
+                                    className={styles.modalClose}
+                                    onClick={() => setSelectedProject(null)}
+                                    aria-label="Close project details"
+                                >
+                                    <X size={18} />
+                                </button>
+                            </div>
+
+                            <p className={styles.modalDescription}>{selectedProject.description}</p>
+
+                            <div className={styles.modalSection}>
+                                <h4 className={styles.modalSubheading}>Architecture &amp; Highlights</h4>
+                                <ul className={styles.highlightsList}>
+                                    {selectedProject.highlights.map((item) => (
+                                        <li key={item} className={styles.highlightItem}>
+                                            <CheckCircle2 size={15} className={styles.highlightIcon} aria-hidden="true" />
+                                            <span>{item}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+
+                            <div className={styles.modalSection}>
+                                <h4 className={styles.modalSubheading}>Tech Stack</h4>
+                                <div className={styles.techStack}>
+                                    {selectedProject.tech.map((tech) => (
+                                        <span key={tech} className={styles.techTag}>
+                                            {tech}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </section>
     );
 };
