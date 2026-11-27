@@ -3,11 +3,10 @@ export const portfolioData = {
         name: "Hey! I am Bhavy",
         role: "Software Engineer & Security Analyst",
         bio: [
-            "Computer Science student at Cal State Fullerton focused on",
-            "building scalable software and secure systems through full-stack",
-            "development and cybersecurity."
+            "Computer Science student specializing in",
+            "full-stack development and cybersecurity."
         ],
-        about: "Computer Science student at Cal State Fullerton focused on building scalable software and secure systems through full-stack development and cybersecurity. Experienced with vulnerability assessment, algorithm optimization, and delivering reliable software solutions.",
+        about: "I am a Computer Science student passionate about the intersection of Software Engineering and Cybersecurity. My expertise lies in building secure full-stack applications, vulnerability assessment, and algorithm optimization. I strive to develop robust software that stands up to modern security challenges.",
         contact: {
             email: "bhavypatel1223@gmail.com", // TODO: Update with your email
             linkedin: "https://www.linkedin.com/in/bhavy-patel23/", // TODO: Update with your LinkedIn URL
@@ -19,12 +18,6 @@ export const portfolioData = {
             text: "View my Projects",
             url: "#work",
             type: "work"
-        },
-        {
-            text: "View my Resume",
-            // Use Vite's BASE_URL to correctly link to the public asset regardless of deployment path
-            url: import.meta.env.BASE_URL + "resume.pdf",
-            type: "person"
         }
     ],
     skills: [
