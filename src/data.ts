@@ -61,6 +61,21 @@ export const portfolioData = {
     ],
     projects: [
         {
+            title: "TuffyFlow",
+            category: "Full-Stack",
+            description: "A campus companion that turns a student's class schedule into a plan: where to park, when to arrive, where to study, and which clubs and events fit. Built and shipped in a team of three, where I owned account recovery and secure account deletion.",
+            highlights: [
+                "My work: built password reset with responses that never reveal whether an email is registered, closing off account enumeration.",
+                "My work: built in-app account deletion that re-authenticates first, then erases the schedule, profile, and login in a safe order, backed by Firestore security-rule tests.",
+                "Explainable ranking engine in Python and FastAPI scores parking, study spots, and events, and gives a plain-language reason for every recommendation.",
+                "Matches students to 320 campus clubs by weighting rare shared interests, so niche matches beat generic ones.",
+                "Deployed on Vercel with Google and email sign-in, per-user data rules, and interactive campus maps."
+            ],
+            tech: ["React", "TypeScript", "Python", "FastAPI", "Firebase", "Tailwind CSS", "Leaflet"],
+            link: "#",
+            featured: true
+        },
+        {
             title: "AI Music Recommender Simulation",
             category: "AI / ML",
             description: "A content-based music recommender system that scores songs using weighted proximity formulas across 12 audio features and 15 genres. Simulates how platforms like Spotify generate personalized playlists from user taste profiles.",
@@ -72,18 +87,6 @@ export const portfolioData = {
             tech: ["Python", "AI/ML", "Content-Based Filtering", "Data Analysis"],
             link: "https://github.com/bhavypateldev/ai110-module3show-musicrecommendersimulation-starter",
             featured: true
-        },
-        {
-            title: "Secure E-Commerce Platform",
-            category: "Full-Stack",
-            description: "A full-stack e-commerce app with implemented security best practices, including JWT authentication, input sanitization, and secure payment processing.",
-            highlights: [
-                "Stateless JWT authentication with role-based route protection and token rotation.",
-                "Strict server-side input sanitization and parameterized database queries to mitigate OWASP Top 10 vectors.",
-                "Containerized deployment architecture with Stripe-ready checkout flow."
-            ],
-            tech: ["React", "Node.js", "PostgreSQL", "Docker", "Stripe"],
-            link: "#"
         },
         {
             title: "Network Vulnerability Scanner",
