@@ -223,6 +223,39 @@
     gap: 0.5rem;
 }
 
+.cardLinks {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.5rem;
+}
+
+/* Makes the whole card open the repo, like the single-link cards */
+.stretchedLink::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+}
+
+.stretchedLink:focus-visible {
+    outline: none;
+}
+
+.stretchedLink:focus-visible::after {
+    outline: 2px solid #6366f1;
+    outline-offset: -3px;
+}
+
+.liveLink {
+    position: relative;
+    z-index: 2;
+}
+
+.liveLink:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 /* Project Architecture Modal */
 .modalBackdrop {
     position: fixed;

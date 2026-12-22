@@ -11,6 +11,7 @@ export interface ProjectItem {
     highlights: string[];
     tech: string[];
     link: string;
+    liveUrl?: string;
     featured?: boolean;
 }
 
@@ -63,16 +64,17 @@ export const portfolioData = {
         {
             title: "TuffyFlow",
             category: "Full-Stack",
-            description: "A campus companion that turns a student's class schedule into a plan: where to park, when to arrive, where to study, and which clubs and events fit. Built and shipped in a team of three, where I owned account recovery and secure account deletion.",
+            description: "A full-stack recommendation platform that turns a student's class schedule into clear decisions: where to park, when to arrive, where to study, and which of 320 clubs and events fit best. An explainable ranking engine gives the reason behind every result, backed by 190+ automated tests.",
             highlights: [
-                "My work: built password reset with responses that never reveal whether an email is registered, closing off account enumeration.",
-                "My work: built in-app account deletion that re-authenticates first, then erases the schedule, profile, and login in a safe order, backed by Firestore security-rule tests.",
-                "Explainable ranking engine in Python and FastAPI scores parking, study spots, and events, and gives a plain-language reason for every recommendation.",
-                "Matches students to 320 campus clubs by weighting rare shared interests, so niche matches beat generic ones.",
-                "Deployed on Vercel with Google and email sign-in, per-user data rules, and interactive campus maps."
+                "One reusable ranking engine in Python and FastAPI powers parking, study spot, and event recommendations through configurable filters and weighted scoring.",
+                "Explainable by design: every recommendation comes with a match score and a plain-language reason.",
+                "Rarity-weighted interest matching across 320 campus clubs, so niche matches outrank generic ones.",
+                "190+ automated tests cover the scoring engine, API, and database security rules.",
+                "Deployed on Vercel with Google and email sign-in, per-user access rules, strict API input validation, and interactive maps."
             ],
             tech: ["React", "TypeScript", "Python", "FastAPI", "Firebase", "Tailwind CSS", "Leaflet"],
-            link: "#",
+            link: "https://github.com/SufiyanRauf/CPSC362_TuffyFlow",
+            liveUrl: "https://tuffyflow.vercel.app",
             featured: true
         },
         {

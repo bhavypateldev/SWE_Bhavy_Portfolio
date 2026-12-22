@@ -91,12 +91,55 @@ const Projects: React.FC = () => {
                                         </span>
                                     ))}
                                 </div>
-                                <span className={styles.viewRepo}>
-                                    {isExternal ? 'View on GitHub' : 'View Architecture'}
-                                    <ArrowUpRight size={14} aria-hidden="true" />
-                                </span>
+                                {project.liveUrl ? (
+                                    <div className={styles.cardLinks}>
+                                        <a
+                                            href={project.link}
+                                            className={`${styles.viewRepo} ${styles.stretchedLink}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`View ${project.title} on GitHub`}
+                                        >
+                                            View on GitHub
+                                            <ArrowUpRight size={14} aria-hidden="true" />
+                                        </a>
+                                        <a
+                                            href={project.liveUrl}
+                                            className={`${styles.viewRepo} ${styles.liveLink}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`Open the ${project.title} live site`}
+                                        >
+                                            Live Site
+                                            <ArrowUpRight size={14} aria-hidden="true" />
+                                        </a>
+                                    </div>
+                                ) : (
+                                    <span className={styles.viewRepo}>
+                                        {isExternal ? 'View on GitHub' : 'View Architecture'}
+                                        <ArrowUpRight size={14} aria-hidden="true" />
+                                    </span>
+                                )}
                             </>
                         );
+
+                        // Two destinations: links can't nest, so the card itself is a plain container.
+                        if (project.liveUrl) {
+                            return (
+                                <motion.div
+                                    key={project.title}
+                                    className={cardClass}
+                                    variants={cardVariants}
+                                    initial="hidden"
+                                    animate="visible"
+                                    exit={{ opacity: 0, scale: 0.96, transition: { duration: 0.2 } }}
+                                    whileHover={{ y: -6, transition: { duration: 0.25 } }}
+                                    layout
+                                >
+                                    {cardInner}
+                                </motion.div>
+                            );
+                        }
 
                         if (isExternal) {
                             return (
