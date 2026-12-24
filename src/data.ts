@@ -62,17 +62,15 @@ export const portfolioData = {
     ],
     projects: [
         {
-            title: "TuffyFlow",
+            title: "TuffyFlow — Personalized Campus Companion",
             category: "Full-Stack",
-            description: "A full-stack recommendation platform that turns a student's class schedule into clear decisions: where to park, when to arrive, where to study, and which of 320 clubs and events fit best. An explainable ranking engine gives the reason behind every result, backed by 190+ automated tests.",
-            highlights: [
-                "One reusable ranking engine in Python and FastAPI powers parking, study spot, and event recommendations through configurable filters and weighted scoring.",
-                "Explainable by design: every recommendation comes with a match score and a plain-language reason.",
-                "Rarity-weighted interest matching across 320 campus clubs, so niche matches outrank generic ones.",
-                "190+ automated tests cover the scoring engine, API, and database security rules.",
-                "Deployed on Vercel with Google and email sign-in, per-user access rules, strict API input validation, and interactive maps."
-            ],
-            tech: ["React", "TypeScript", "Python", "FastAPI", "Firebase", "Tailwind CSS", "Leaflet"],
+            description: [
+                "TuffyFlow helps students spend less time figuring out campus logistics and more time focusing on their day. The platform combines parking recommendations, study spaces, and campus involvement into a single personalized dashboard.",
+                "Unlike a traditional campus directory, TuffyFlow considers class schedules, estimated parking availability, walking distances, and individual preferences to recommend where to go and when to arrive. It also connects students with 320 campus organizations based on their interests and career goals.",
+                "I collaborated on software development and system design, helping turn an everyday student problem into a functional, deployed web application."
+            ].join("\n\n"),
+            highlights: [],
+            tech: ["React", "TypeScript", "Python", "FastAPI", "Firebase", "Leaflet", "Vercel"],
             link: "https://github.com/SufiyanRauf/CPSC362_TuffyFlow",
             liveUrl: "https://tuffyflow.vercel.app",
             featured: true
