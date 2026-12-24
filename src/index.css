@@ -31,42 +31,65 @@
   --nav-border: rgba(255, 255, 255, 0.8);
   --nav-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
 
+  /* Emphasis - Light */
+  --highlight-bg: var(--accent-color);
+  --highlight-text: var(--accent-text);
+  --dialog-bg: var(--bg-color);
+  --badge-bg: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --badge-text: #ffffff;
+  --badge-border: transparent;
+  --featured-border: rgba(139, 92, 246, 0.3);
+  --featured-border-hover: rgba(139, 92, 246, 0.5);
+  --featured-glow: 0 8px 40px rgba(139, 92, 246, 0.1);
+  --card-sheen: linear-gradient(135deg, rgba(139, 92, 246, 0.06) 0%, rgba(99, 102, 241, 0.06) 100%);
+  --detail-accent: #6366f1;
+
   --font-serif: 'Instrument Serif', serif;
   --font-sans: 'Inter', sans-serif;
 }
 
 [data-theme='dark'] {
-  /* Dark Theme */
-  --bg-color: #050505;
-  /* Slightly darker background */
-  --text-color: #f5f5f5;
-  /* brighter text */
-  --header-bg: rgba(5, 5, 5, 0.85);
-  --accent-color: #ffffff;
-  --accent-text: #000000;
+  /* Dark Theme: neutral charcoal, depth comes from lighter surfaces rather than glows */
+  color-scheme: dark;
+  --bg-color: #161616;
+  --text-color: #e6e6e3;
+  --header-bg: rgba(32, 32, 32, 0.82);
+  --accent-color: #f2f2ef;
+  --accent-text: #161616;
 
-  /* Glassmorphism - Dark */
-  /* Use a dark semi-transparent background for better readability */
-  --glass-bg: rgba(30, 30, 30, 0.4);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
+  /* Surfaces - Dark */
+  --glass-bg: #1e1e1e;
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
 
-  /* Blob Colors - Dark */
-  --blob-color-1: #1a103c;
-  /* Darker, richer colors */
-  --blob-color-2: #0f172a;
-  --blob-color-3: #171726;
+  /* No coloured glow behind the page in dark mode */
+  --blob-color-1: transparent;
+  --blob-color-2: transparent;
+  --blob-color-3: transparent;
 
   /* UI Elements - Dark */
-  --border-color: rgba(255, 255, 255, 0.15);
-  --card-bg: rgba(40, 40, 40, 0.6);
-  --tag-bg: rgba(255, 255, 255, 0.15);
-  --hover-bg: #2a2a2a;
-  --icon-box-bg: rgba(255, 255, 255, 0.1);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --card-bg: #232323;
+  --tag-bg: rgba(255, 255, 255, 0.045);
+  --hover-bg: #2c2c2c;
+  --icon-box-bg: #242424;
 
   /* Nav - Dark */
-  --nav-border: rgba(255, 255, 255, 0.1);
-  --nav-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --nav-border: rgba(255, 255, 255, 0.08);
+  --nav-shadow: 0 8px 28px rgba(0, 0, 0, 0.3);
+
+  /* Emphasis - Dark */
+  --highlight-bg: #2a2a2a;
+  --highlight-text: #f2f2ef;
+  --dialog-bg: #1e1e1e;
+  --badge-bg: transparent;
+  --badge-text: #d2d2ce;
+  --badge-border: rgba(255, 255, 255, 0.2);
+  --featured-border: rgba(255, 255, 255, 0.14);
+  --featured-border-hover: rgba(255, 255, 255, 0.24);
+  --featured-glow: 0 0 0 transparent;
+  --card-sheen: none;
+  --detail-accent: #b8b8b3;
 }
 
 * {

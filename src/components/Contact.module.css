@@ -8,6 +8,7 @@
 .title {
     font-family: var(--font-serif);
     font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
     color: var(--accent-color);
     margin-bottom: clamp(1.5rem, 3vw, 2rem);
 }

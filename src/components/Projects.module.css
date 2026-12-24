@@ -18,6 +18,7 @@
 .title {
     font-family: var(--font-serif);
     font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
     color: var(--accent-color);
 }
 
@@ -87,7 +88,7 @@
     border-radius: 14px;
     opacity: 0;
     transition: opacity 0.35s ease;
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.06) 0%, rgba(99, 102, 241, 0.06) 100%);
+    background: var(--card-sheen);
     pointer-events: none;
 }
 
@@ -102,12 +103,12 @@
 }
 
 .featured {
-    border-color: rgba(139, 92, 246, 0.3);
+    border-color: var(--featured-border);
 }
 
 .featured:hover {
-    border-color: rgba(139, 92, 246, 0.5);
-    box-shadow: 0 8px 40px rgba(139, 92, 246, 0.1), var(--glass-shadow);
+    border-color: var(--featured-border-hover);
+    box-shadow: var(--featured-glow), var(--glass-shadow);
 }
 
 .featuredBadge {
@@ -116,10 +117,11 @@
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    padding: 0.28rem 0.65rem;
+    padding: calc(0.28rem - 1px) calc(0.65rem - 1px);
     border-radius: 999px;
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
-    color: #fff;
+    background: var(--badge-bg) border-box;
+    border: 1px solid var(--badge-border);
+    color: var(--badge-text);
     line-height: 1;
 }
 
@@ -174,7 +176,7 @@
 }
 
 .titleButton:focus-visible::after {
-    outline: 2px solid #6366f1;
+    outline: 2px solid var(--detail-accent);
     outline-offset: -3px;
 }
 
@@ -288,7 +290,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     outline: none;
-    background: var(--bg-color);
+    background: var(--dialog-bg);
     color: var(--text-color);
     border: 1px solid var(--border-color);
     border-radius: 18px;
@@ -463,7 +465,7 @@
 .highlightIcon {
     margin-top: 0.2rem;
     flex-shrink: 0;
-    color: #6366f1;
+    color: var(--detail-accent);
 }
 
 @media (max-width: 720px) {

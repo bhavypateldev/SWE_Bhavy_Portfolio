@@ -45,12 +45,7 @@ const Hero: React.FC = () => {
                 transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
             >
                 <p className={styles.highlightText}>
-                    {portfolioData.personal.bio.map((line, index) => (
-                        <React.Fragment key={index}>
-                            <span className={styles.highlight}>{line}</span>
-                            {index < portfolioData.personal.bio.length - 1 && <br />}
-                        </React.Fragment>
-                    ))}
+                    <span className={styles.highlight}>{portfolioData.personal.bio.join(' ')}</span>
                 </p>
             </motion.div>
 

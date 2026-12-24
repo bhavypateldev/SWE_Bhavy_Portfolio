@@ -59,11 +59,12 @@
     font-size: clamp(1.3rem, 2.8vw, 1.85rem);
     line-height: 1.8;
     color: var(--text-color);
+    text-wrap: pretty;
 }
 
 .highlight {
-    background-color: var(--accent-color);
-    color: var(--accent-text);
+    background-color: var(--highlight-bg);
+    color: var(--highlight-text);
     padding: 0.12rem 0.48rem;
     border-radius: 4px;
     box-decoration-break: clone;
