@@ -1,9 +1,9 @@
+//content for portfolio if needes to chanage or update make it here!
 export interface PortfolioLink {
     text: string;
     url: string;
     type: 'work' | 'skills' | 'github' | 'contact' | 'person';
 }
-
 export interface ProjectItem {
     title: string;
     category: 'AI / ML' | 'Security' | 'Full-Stack';
@@ -13,13 +13,14 @@ export interface ProjectItem {
     link: string;
     liveUrl?: string;
     featured?: boolean;
+
 }
 
 export const portfolioData = {
     personal: {
         name: "Hey! I am Bhavy",
         role: "Software Engineer & Security Analyst",
-        status: "CS @ Cal State Fullerton · Open to SWE & Security Roles",
+        status: "CS @ Cal State Fullerton · Open to SWE & Security internship opportunities",
         bio: [
             "Computer Science student at Cal State Fullerton focused on",
             "building scalable software and secure systems through full-stack",
